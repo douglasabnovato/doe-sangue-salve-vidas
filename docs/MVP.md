@@ -33,7 +33,7 @@ Acreditamos que uma página única, com consentimento claro e só quatro campos,
 
 ## 3. Fora do MVP
 
-Agenda de doação, contas, lembrete de próxima doação, integração com hemocentros, saída da lista sem ajuda (#12) e tema escuro (#26).
+Agenda de doação, contas, lembrete de próxima doação, integração com hemocentros, saída da lista sem ajuda (#12) e tema escuro (#26, fechada como não planejada em 18/11/2026).
 
 ## 4. Neste ciclo (18/11/2026, na `master` em 19/11/2026)
 
