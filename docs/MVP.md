@@ -1,6 +1,6 @@
 # MVP — doe-sangue-salve-vidas
 
-> Criado em 02/11/2026. Revisado em 16/11/2026 (e às 12h27, critério 9 com os alertas do Dependabot ligados) contra a régua de `engenharia/arquitetura/padroes.md`. Não houve teste com pessoas nem em aparelho real.
+> Criado em 02/11/2026. Revisado em 16/11/2026 (e às 12h27, critério 9 com os alertas do Dependabot ligados) e em 07/12/2026, com a `master` de 19/11/2026, contra a régua de `engenharia/arquitetura/padroes.md`. Não houve teste com pessoas nem em aparelho real.
 
 **Nível:** Estudo (N1). Os critérios 5 e 7 são "Não se aplica (N1)" e saem da conta.
 
@@ -8,24 +8,24 @@
 
 **Finalizado:** sim — pela decisão 4 do processo: o único critério fora de "Atende" (9) depende do responsável pela decisão sobre os dados no histórico e tem issue com `depende-do-responsavel` (#22).
 
-## 1. Critérios em 16/11/2026
+## 1. Critérios em 07/12/2026
 
-CI de referência: run [43800634377](https://github.com/douglasabnovato/doe-sangue-salve-vidas/actions/runs/43800634377) do PR #21, no commit `d6353b0` (o último com código; depois dele só entram docs), jobs `raiz` e `e2e` verdes.
+CI de referência: run [44527509250](https://github.com/douglasabnovato/doe-sangue-salve-vidas/actions/runs/44527509250) da `master`, no commit `284887c` (merge do PR #31, de 19/11/2026, o último com código), jobs `raiz` e `e2e` verdes. A revisão de 16/11/2026 usava o run 43800634377, do PR #21.
 
 | # | Critério | Situação | Evidência (comando, data, resultado) | Issue |
 |---|---|---|---|---|
 | 1 | Problema e público claros | Atende | README, seção "Problema e proposta" (16/11/2026): pessoas dispostas a doar entram, com consentimento, numa lista que mostra só o primeiro nome, a inicial e o tipo | — |
 | 2 | Hipótese a validar | Atende | Seção 2, com meta e "saberemos quando" (16/11/2026) | — |
-| 3 | Fluxo principal completo | Atende | `npm run test:e2e` no job `e2e` do run 43800634377, 16/11/2026: 3 passed. O Playwright sobe `src/server.js` com PostgreSQL 16, conclui o cadastro só com teclado e vê o nome minimizado na lista (`e2e/fluxo.e2e.js`) | #10 (ver no computador local) |
+| 3 | Fluxo principal completo | Atende | `npm run test:e2e` no job `e2e` do run 44527509250, 19/11/2026: 3 passed. O Playwright sobe `src/server.js` com PostgreSQL 16, conclui o cadastro só com teclado e vê o nome minimizado na lista (`e2e/fluxo.e2e.js`) | #10 (ver no computador local) |
 | 4 | Escopo enxuto | Atende | Seção 3 (16/11/2026) | — |
 | 5 | Medição de uso | Não se aplica (N1) | Projeto de estudo | — |
-| 6 | Falhas tratadas | Atende | `npm test` no job `raiz` do run 43800634377, 16/11/2026: 11 pass, 0 skipped. Cobre banco fora (503), consentimento ausente (422), lista vazia, excesso de envios (429 em português) e e-mail repetido; o `e2e` cobre a página 404 | — |
-| 7 | Desempenho aceitável | Não se aplica (N1) | Sem publicação: `curl -s -o /dev/null -w "%{http_code}" https://doe-sangue-salve-vidas.onrender.com`, 16/11/2026: 404 | #16 |
-| 8 | Acessibilidade básica | Atende | Job `e2e` do run 43800634377, 16/11/2026: axe (WCAG 2.1 A e AA) sem violações em 6 estados, na largura de desktop: página inicial, formulário aberto, formulário com erro, depois do cadastro (com lista e tabela), e-mail repetido e 404. Teclado: o 1º Tab chega ao botão com contorno de 3 px, Enter abre o formulário e foca o nome, o erro leva o foco ao campo, Espaço marca o consentimento. Não há diálogo, então não há Esc a testar. Axe só no claro: o CSS não tem `prefers-color-scheme`, e o app não tem tema escuro próprio (#26) | — |
-| 9 | Segurança e conformidade | Parcial | `npm ci` e `npm audit --omit=dev`, 16/11/2026 12h28: found 0 vulnerabilities (também no job `raiz` do run 43800634377). Alertas do Dependabot ligados: `gh api "repos/douglasabnovato/doe-sangue-salve-vidas/dependabot/alerts?state=open&per_page=100"`, 16/11/2026 12h27: 0 abertos. Sem segredo na árvore: o `server.js` antigo, com a senha local, saiu no PR #21. A captura com nomes e tipo sanguíneo foi trocada por dados fictícios, mas segue no histórico com outros dados: falta a decisão do responsável, que é o que ainda segura o "Parcial" | #22 |
-| 10 | Entrega confiável | Atende | `gh api repos/douglasabnovato/doe-sangue-salve-vidas/rules/branches/master`, 16/11/2026: `deletion`, `non_fast_forward`, `pull_request` e `required_status_checks` (job `raiz`). O CI roda em PR para `master` e `developer/**`. Exigir também o `e2e` é do responsável | #23 |
-| 11 | Testes dos fluxos críticos | Atende | Run 43800634377, 16/11/2026: `raiz` com `# tests 11`, `# pass 11`, `# skipped 0`; `e2e` com 3 passed | — |
-| 12 | Documentação honesta | Atende | Comandos do README conferidos contra o `package.json` em 16/11/2026 (`start`, `dev`, `demo`, `test`, `test:e2e`); sem link publicado, porque responde 404 | — |
+| 6 | Falhas tratadas | Atende | `npm test` no job `raiz` do run 44527509250, 19/11/2026: 12 pass, 0 skipped. Cobre banco fora (503), consentimento ausente (422), lista vazia, excesso de envios (429 em português) e e-mail repetido; o `e2e` cobre a página 404 | — |
+| 7 | Desempenho aceitável | Não se aplica (N1) | Sem publicação: `curl -s -o /dev/null -w "%{http_code}" https://doe-sangue-salve-vidas.onrender.com`, 07/12/2026: 404 | #16 |
+| 8 | Acessibilidade básica | Atende | Job `e2e` do run 44527509250, 19/11/2026: axe (WCAG 2.1 A e AA) sem violações em 6 estados, na largura de desktop: página inicial, formulário aberto, formulário com erro, depois do cadastro (com lista e tabela), e-mail repetido e 404. Teclado: o 1º Tab chega ao botão com contorno de 3 px, Enter abre o formulário e foca o nome, o erro leva o foco ao campo, Espaço marca o consentimento. Não há diálogo, então não há Esc a testar. Axe só no claro: o CSS não tem `prefers-color-scheme`, e o app não tem tema escuro próprio (#26) | — |
+| 9 | Segurança e conformidade | Parcial | `npm ci` e `npm audit --omit=dev`, 07/12/2026: found 0 vulnerabilities (também no job `raiz` do run 44527509250). Alertas do Dependabot ligados: `gh api "repos/douglasabnovato/doe-sangue-salve-vidas/dependabot/alerts?state=open&per_page=100"`, 07/12/2026: 0 abertos. Sem segredo na árvore: o `server.js` antigo, com a senha local, saiu no PR #21. A captura com nomes e tipo sanguíneo foi trocada por dados fictícios, mas segue no histórico com outros dados: falta a decisão do responsável, que é o que ainda segura o "Parcial" | #22 |
+| 10 | Entrega confiável | Atende | `gh api repos/douglasabnovato/doe-sangue-salve-vidas/rules/branches/master`, 07/12/2026: `deletion`, `non_fast_forward`, `pull_request` e `required_status_checks` (job `raiz`). O CI roda em PR para `master` e `developer/**`. Exigir também o `e2e` é do responsável | #23 |
+| 11 | Testes dos fluxos críticos | Atende | Run 44527509250, 19/11/2026: `raiz` com `# tests 12`, `# pass 12`, `# skipped 0`; `e2e` com 3 passed | — |
+| 12 | Documentação honesta | Atende | Comandos do README conferidos contra o `package.json` em 07/12/2026 (`start`, `dev`, `demo`, `test`, `test:e2e`); `npm test` sem banco, 07/12/2026: 12 testes, 8 pass e 4 skipped, como o README diz. Sem link publicado: o Render responde 404 em 07/12/2026 | — |
 
 ## 2. Hipótese
 
@@ -35,12 +35,15 @@ Acreditamos que uma página única, com consentimento claro e só quatro campos,
 
 Agenda de doação, contas, lembrete de próxima doação, integração com hemocentros, saída da lista sem ajuda (#12) e tema escuro (#26).
 
-## 4. Neste ciclo (16/11/2026)
+## 4. Neste ciclo (18/11/2026, na `master` em 19/11/2026)
 
-Teste no navegador com axe no CI, página 429 em português, "Quem pode doar" com fonte oficial (#13), arquivos antigos removidos (#15), captura com dados fictícios, `npm audit` no CI e patch do `pg`.
+Express 5 e `express-rate-limit` 8 (#25) e título em texto nas páginas de erro 404, 429 e 503 (#27), no PR #30; a sprint entrou na `master` pelo PR #31.
+
+**Ciclo de 16/11/2026:** Teste no navegador com axe no CI, página 429 em português, "Quem pode doar" com fonte oficial (#13), arquivos antigos removidos (#15), captura com dados fictícios, `npm audit` no CI e patch do `pg`.
 
 ## Histórico
 
+- 07/12/2026: README e MVP.md com o estado da `master` de 19/11/2026 (#32). Evidências trocadas para o run 44527509250 da `master`: `raiz` com 12 testes (eram 11) e `e2e` com 3. Resumo igual: 9 de 10.
 - 16/11/2026, 12h27: o responsável ligou os alertas do Dependabot; o critério 9 trocou "desligados (API 403; #24)" por 0 alertas abertos e 0 no audit de produção, e segue Parcial pelos dados no histórico (#22). Resumo igual: 9 de 10.
 
 ### Resumo declarado em 10/11/2026
