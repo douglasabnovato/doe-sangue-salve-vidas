@@ -8,9 +8,9 @@
 
 ## Estado e próximos passos (ciclo de 18/11/2026, na `master` em 19/11/2026)
 
-**Estado em 07/12/2026:** Estudo (N1), 9 de 10 critérios aplicáveis atendidos; **Finalizado: sim**. O que falta (critério 9) depende do responsável: a decisão sobre os dados no histórico (#22). Os alertas do Dependabot estão ligados, com 0 abertos em 07/12/2026. Detalhes em [`docs/MVP.md`](docs/MVP.md).
+**Estado em 09/12/2026:** Estudo (N1), 9 de 10 critérios aplicáveis atendidos; **Finalizado: sim**. O que falta (critério 9) depende do responsável: a decisão sobre os dados no histórico (#22). Os alertas do Dependabot estão ligados, com 0 abertos em 09/12/2026. Detalhes em [`docs/MVP.md`](docs/MVP.md).
 
-**Sem link publicado:** `https://doe-sangue-salve-vidas.onrender.com` respondeu 404 em 07/12/2026; o serviço não existe (#16). Para ver a tela sem banco, rode `npm run demo`.
+**Sem link publicado:** `https://doe-sangue-salve-vidas.onrender.com` respondeu 404 em 09/12/2026; o serviço não existe (#16). Para ver a tela sem banco, rode `npm run demo`.
 
 **O que foi feito**
 - PR #31 (19/11/2026): a sprint de 19/11 entrou na `master` (commit `284887c`, CI verde no run 44527509250). Trouxe o PR #30: Express 5 e `express-rate-limit` 8 (#25) e título em texto nas páginas de erro 404, 429 e 503 (#27).
@@ -22,10 +22,11 @@
 **O que queremos fazer**
 - #22 Decidir sobre os dados pessoais no histórico do Git (responsável).
 - #23 Exigir o job `e2e` no ruleset da `master` (responsável).
-- #24 Alertas do Dependabot: ligados, com 0 abertos (07/12/2026); falta ligar as correções automáticas (responsável).
+- #24 Alertas do Dependabot: ligados, com 0 abertos (09/12/2026); falta ligar as correções automáticas (responsável).
 - #16 Decidir a publicação no Render (responsável; passo a passo em [`docs/DEPLOY.md`](docs/DEPLOY.md)).
 - #10 Ver o cadastro com PostgreSQL no computador local (responsável).
 - #12 Permitir que a pessoa saia da lista.
+- #33 Testar o cadastro no celular (375 px) sem rolagem horizontal.
 
 **Onde está a documentação**
 - Estado dos critérios: [`docs/MVP.md`](docs/MVP.md)
