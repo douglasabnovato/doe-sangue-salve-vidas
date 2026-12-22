@@ -186,7 +186,9 @@ ul.donors{list-style:none;padding:0;margin:0}
 .error-page{text-align:center;padding:64px 16px}
 .error-page .codigo{font-weight:normal}
 section.form[hidden]{display:none}
-@media (max-width:520px){main .donors{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){main .donors{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}}
+/* Nome comprido, sem espaço, quebra a linha na própria coluna (#33) */
+.donor{min-width:0;overflow-wrap:anywhere}
 .requisitos{margin:0 auto 30px;width:90%;max-width:500px}
 .requisitos h2{text-align:center;font-size:1.5em}
 .requisitos ul{padding-left:20px;line-height:1.5}
